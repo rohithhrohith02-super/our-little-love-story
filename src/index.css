@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cursive: "Great Vibes", "Brush Script MT", cursive;
+  --font-handwriting: "Caveat", "Comic Sans MS", cursive;
+  --font-sans: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-blush-50: #fff5f8;
+  --color-blush-100: #ffe4ee;
+  --color-blush-200: #fecddf;
+  --color-blush-300: #fda4c5;
+  --color-rose-500: #f43f75;
+  --color-rose-600: #d91b5c;
+  --color-rose-700: #9d174d;
+  --color-peach-100: #ffe9df;
+  --color-peach-200: #ffd3c2;
+}
+
+@layer base {
+  :root {
+    --target-size: 24px;
+    color-scheme: light;
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --target-size: 44px;
+    }
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    background-color: #fff5f8;
+    color: #5c1934;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    overflow-wrap: break-word;
+    line-height: 1.55;
+    background: linear-gradient(155deg, #fff5f8 0%, #ffe4ee 46%, #ffe9df 100%);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  img, video, svg {
+    max-inline-size: 100%;
+  }
+
+  :where(button, [role="button"], a) {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2.5px solid #9d174d;
+    outline-offset: 3px;
+  }
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+/* Soft romantic background presets */
+.bg-romantic-gradient {
+  background:
+    radial-gradient(circle at 15% 15%, rgb(255 255 255 / 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgb(255 211 194 / 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgb(254 205 223 / 0.65) 0%, transparent 50%),
+    linear-gradient(160deg, #fff5f8 0%, #ffe3ee 52%, #ffece4 100%);
+}
+
+/* Stationery paper aesthetic for Screen 8 */
+.stationery-paper {
+  background-color: #fffafd;
+  background-image:
+    radial-gradient(rgb(244 63 117 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, transparent 31px, rgb(253 164 197 / 0.22) 32px);
+  background-size: 20px 20px, 100% 32px;
+}
+
+/* Vinyl record spinning animation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc {
+  animation: vinyl-spin 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-disc[data-playing="true"] {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-disc {
+    animation-duration: 24s;
+  }
+}
+
+/* Gentle floating animation for decorative elements */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-slow 5s ease-in-out infinite;
+  }
+}
+
+/* Dialog top-layer scroll containment per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(92 25 52 / 0.35);
+  backdrop-filter: blur(6px);
+}
