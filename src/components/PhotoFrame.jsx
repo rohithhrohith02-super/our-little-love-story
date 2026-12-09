@@ -1,5 +1,11 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Heart, Camera } from "lucide-react";
+
+const FOCAL_PRESERVE = {
+  left: "xMinYMid slice",
+  center: "xMidYMid slice",
+  right: "xMaxYMid slice",
+};
 
 /**
  * Displays either a real couple photograph (from config) or a sweet,
@@ -10,9 +16,11 @@ export function PhotoFrame({
   alt = "Our sweet memory",
   caption,
   shape = "heart",
+  focalPoint = "center",
   className = "",
 }) {
   const [imgError, setImgError] = useState(false);
+  const clipId = useId();
   const showImage = Boolean(src) && !imgError;
 
   if (shape === "heart") {
@@ -26,10 +34,10 @@ export function PhotoFrame({
             aria-label={alt}
           >
             <defs>
-              <clipPath id={`heart-clip-${caption || alt}`.replace(/\s+/g, "-")}>
+              <clipPath id={clipId}>
                 <path d="M60 102 C60 102 10 72 10 38 C10 19 25 8 41 8 C51 8 57 14 60 20 C63 14 69 8 79 8 C95 8 110 19 110 38 C110 72 60 102 60 102 Z" />
               </clipPath>
-              <linearGradient id="heartFrameGrad" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id={`${clipId}-grad`} x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#fff0f6" />
                 <stop offset="100%" stopColor="#ffd6e6" />
               </linearGradient>
@@ -43,14 +51,14 @@ export function PhotoFrame({
               strokeWidth="3"
             />
 
-            <g clipPath={`url(#${`heart-clip-${caption || alt}`.replace(/\s+/g, "-")})`}>
-              <rect width="120" height="112" fill="url(#heartFrameGrad)" />
+            <g clipPath={`url(#${clipId})`}>
+              <rect width="120" height="112" fill={`url(#${clipId}-grad)`} />
               {showImage ? (
                 <image
                   href={src}
                   width="120"
                   height="112"
-                  preserveAspectRatio="xMidYMid slice"
+                  preserveAspectRatio={FOCAL_PRESERVE[focalPoint] || "xMidYMid slice"}
                   onError={() => setImgError(true)}
                 />
               ) : (

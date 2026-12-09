@@ -48,6 +48,7 @@ export function Password({ onUnlock }) {
             src={screen2.leftPhoto.src}
             alt={screen2.leftPhoto.alt}
             caption={screen2.leftPhoto.caption}
+            focalPoint={screen2.leftPhoto.focalPoint || "left"}
             className="-rotate-6"
           />
           <PhotoFrame
@@ -55,6 +56,7 @@ export function Password({ onUnlock }) {
             src={screen2.rightPhoto.src}
             alt={screen2.rightPhoto.alt}
             caption={screen2.rightPhoto.caption}
+            focalPoint={screen2.rightPhoto.focalPoint || "right"}
             className="rotate-6"
           />
         </motion.div>

@@ -45,14 +45,16 @@ export const loveStoryConfig = {
     errorMessage: "Oops! That's not our secret. Try again, sweetheart! 💕",
     // Replace `null` with your couple photo paths, e.g. "/images/couple-1.jpg"
     leftPhoto: {
-      src: null,
+      src: "/images/couple-photo.jpg",
       alt: "Our sweet memory together",
       caption: "Us ♡",
+      focalPoint: "left",
     },
     rightPhoto: {
-      src: null,
+      src: "/images/couple-photo.jpg",
       alt: "Another favorite moment of us",
       caption: "Forever",
+      focalPoint: "right",
     },
   },
 
@@ -120,7 +122,7 @@ export const loveStoryConfig = {
         title: "Pink Tulip Waltz",
         artist: "Our Little Story • Music Box",
         durationLabel: "0:48",
-        coverSrc: null, // Optional: "/images/album-1.jpg"
+        coverSrc: "/images/couple-photo.jpg",
         src: null, // Optional: "/music/song-1.mp3"
         melodyId: "tulip-waltz",
         note: "Soft, warm, and gentle — just like your smile.",
@@ -130,7 +132,7 @@ export const loveStoryConfig = {
         title: "Starlight Promise",
         artist: "Late Night Whispers • Piano",
         durationLabel: "0:52",
-        coverSrc: null,
+        coverSrc: "/images/couple-photo.jpg",
         src: null,
         melodyId: "starlight-promise",
         note: "For every quiet night we talked until we fell asleep.",
@@ -140,7 +142,7 @@ export const loveStoryConfig = {
         title: "Forever & Always",
         artist: "Sweetheart Sessions • Harp & Chimes",
         durationLabel: "0:45",
-        coverSrc: null,
+        coverSrc: "/images/couple-photo.jpg",
         src: null,
         melodyId: "forever-always",
         note: "The soundtrack to every memory we haven't made yet.",
@@ -171,7 +173,7 @@ export const loveStoryConfig = {
         tag: "Special Memory",
         ribbonStyle: "pearl",
         title: "My Favorite Memory Of Us 📸",
-        photoSrc: null, // Replace with "/images/special-memory.jpg"
+        photoSrc: "/images/couple-photo.jpg",
         photoAlt: "A cherished photograph of our favorite memory together",
         photoCaption: "The moment I knew my favorite place in the world is right beside you.",
         dateLabel: "A day I'll never forget ♡",
@@ -196,7 +198,7 @@ export const loveStoryConfig = {
     prompt: "Tap this special gift to unwrap what's inside...",
     tapButtonText: "Open My Surprise 💝",
     revealTitle: "To My Favorite Person In The World",
-    revealPhotoSrc: null, // Replace with "/images/hero-couple.jpg"
+    revealPhotoSrc: "/images/couple-photo.jpg",
     revealPhotoAlt: "Our special surprise photograph",
     revealMessage:
       "If I could go back and choose all over again, I would still find you in every lifetime, fall for your smile every single time, and love you even deeper.",
